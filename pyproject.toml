@@ -13,26 +13,26 @@ dependencies = [
     "orjson>=3.13.0",
     "asgi-lifespan>=2.1.0",
     "cryptography>=50.0.2",
-    "fastapi>=0.162.0",
+    "fastapi>=0.165.0",
     # Runtime dep — used by gruvax.discogsography.client (Plan 01-02) and gruvax.cli.sync_cli (Plan 01-04).
     # Was historically only in [dependency-groups] dev which broke the api container's `uv sync --no-dev`.
     "httpx>=0.28.1",
     "itsdangerous>=2.2",
     "limits>=5.8",
-    "passlib[argon2]>=1.7.4",
-    "psycopg[binary,pool]>=3.3.6",
-    "pydantic>=2.14.1",
-    "pydantic-settings>=2.16.1",
-    "python-multipart>=0.0.32",
-    "pyyaml>=6.0.3",
-    "sqlalchemy[asyncio]>=2.1.6",
-    "sse-starlette>=3.6.0",
-    "stamina>=26.1.0",
+    "passlib[argon2]>=1.9.5",
+    "psycopg[binary,pool]>=3.3.9",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "python-multipart>=0.0.34",
+    "pyyaml>=6.0.4",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "sse-starlette>=3.7.1",
+    "stamina>=26.2.0",
     # Pull up the transitive starlette past PYSEC-2026-161, which affects 1.0.0
     # (FastAPI accepts >=1.0,<2.0, so the floor is what keeps 1.0.0 out).
     "starlette>=1.10.0",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.54.0",
+    "uvicorn[standard]>=0.55.0",
     "pyuca>=1.2",
 ]
 
@@ -49,21 +49,21 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
-    "hypothesis>=6.170.12",
-    "mypy>=2.4.0",
+    "hypothesis>=6.170.24",
+    "mypy>=2.4.1",
     "natsort>=8.4",
     "pip-audit>=2.10.1",
-    "playwright>=1.64.1",
+    "playwright>=1.65.2",
     "pre-commit>=4.7.0",
-    "pytest>=9.1.1",
-    "pytest-asyncio>=1.4.1",
-    "pytest-benchmark>=5.3.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-benchmark>=5.3.1",
     "pytest-cov>=7.1.0",
     "pytest-httpx>=0.36.2",
     "pytest-playwright>=0.10.0",
-    "ruff>=0.17.3",
+    "ruff>=0.17.6",
     "types-passlib>=1.7.7.20260211",
-    "types-pyyaml>=6.0.12.20260906",
+    "types-pyyaml>=6.0.12.20261122",
 ]
 
 # ── pytest ──────────────────────────────────────────────────────────────────
