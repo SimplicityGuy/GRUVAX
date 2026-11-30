@@ -18,7 +18,7 @@ trap 'rm -f "$benchmark"' EXIT
 # Docker chooses an unused loopback port. Every run owns only its container.
 container=$(docker run --detach --rm \
   -e POSTGRES_USER=gruvax -e POSTGRES_PASSWORD=gruvax -e POSTGRES_DB=gruvax \
-  -p 127.0.0.1::5432 postgres:18)
+  -p 127.0.0.1::5432 postgres:19)
 cleanup() {
   local result=$?
   docker rm --force --volumes "$container" >/dev/null || true
