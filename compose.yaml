@@ -154,7 +154,7 @@ services:
   # deployment host instead, set GRUVAX_DB_HOST (see header).
   gruvax-dev-pg:
     profiles: ["dev"]
-    image: postgres:18
+    image: postgres:19
     container_name: gruvax-dev-pg
     environment:
       POSTGRES_USER: "${GRUVAX_DB_USER:-gruvax}"
