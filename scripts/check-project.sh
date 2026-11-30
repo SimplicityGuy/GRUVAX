@@ -28,7 +28,8 @@ cleanup() {
 trap cleanup EXIT
 ready=false
 for ((attempt = 0; attempt < 60; attempt++)); do
-  if docker exec "$container" pg_isready -U gruvax -d gruvax >/dev/null; then
+  # The temporary init server is socket-only; TCP readiness means the final server is up.
+  if docker exec "$container" pg_isready -h 127.0.0.1 -U gruvax -d gruvax >/dev/null; then
     ready=true
     break
   fi
