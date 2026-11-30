@@ -18,6 +18,34 @@ EXPIRES = (
 )
 
 
+@pytest.fixture
+def snapshot_clock(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> dt.datetime:
+    """Optionally simulate time spent between collection and a test's setup."""
+    now = dt.datetime.now(dt.UTC)
+    delay = getattr(request, "param", dt.timedelta())
+    if delay:
+        now += delay
+
+        class LaterDateTime(dt.datetime):
+            @classmethod
+            def now(cls, tz: dt.tzinfo | None = None) -> dt.datetime:
+                return now.replace(tzinfo=None) if tz is None else now.astimezone(tz)
+
+        monkeypatch.setattr(dt, "datetime", LaterDateTime)
+    return now
+
+
+@pytest.fixture(autouse=True)
+def fresh_snapshot_expiry(monkeypatch: pytest.MonkeyPatch, snapshot_clock: dt.datetime) -> None:
+    """Start the stable ten-minute pin at test setup, rather than collection."""
+    expires = (
+        (snapshot_clock + dt.timedelta(minutes=10))
+        .isoformat(timespec="microseconds")
+        .replace("+00:00", "Z")
+    )
+    monkeypatch.setitem(globals(), "EXPIRES", expires)
+
+
 def page(start: int = 0, **changes: Any) -> dict[str, Any]:
     result = {
         "user_id": USER,
@@ -32,6 +60,20 @@ def page(start: int = 0, **changes: Any) -> dict[str, Any]:
         "snapshot_source": "completed_collection_sync",
     }
     return {**result, **changes}
+
+
+@pytest.mark.parametrize("snapshot_clock", [dt.timedelta(minutes=11)], indirect=True)
+def test_pages_are_fresh_and_stable_after_collection_delay(
+    snapshot_clock: dt.datetime,
+) -> None:
+    from gruvax.discogsography.snapshot_pages import validate_page
+
+    first, second = page(), page(1)
+    pin = validate_page(first, offset=0, limit=1)
+    assert validate_page(second, offset=1, limit=1, pin=pin) == pin
+    assert first["snapshot_expires_at"] == second["snapshot_expires_at"]
+    expires = dt.datetime.fromisoformat(first["snapshot_expires_at"])
+    assert expires - snapshot_clock == dt.timedelta(minutes=10)
 
 
 @pytest.mark.asyncio

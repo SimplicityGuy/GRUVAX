@@ -171,8 +171,11 @@ docker run -d --name gruvax-dev-pg \
   -e POSTGRES_PASSWORD=gruvax \
   -e POSTGRES_DB=gruvax \
   -p 127.0.0.1:5432:5432 \
-  postgres:18
+  postgres:19
 ```
+
+Existing PostgreSQL 18 development data needs a separate-volume backup/restore before switching
+images; see [the volume upgrade note](docs/runbook-fresh-host.md#existing-development-database-volumes).
 
 ### Environment Variables
 

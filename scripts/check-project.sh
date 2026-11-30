@@ -18,7 +18,7 @@ trap 'rm -f "$benchmark"' EXIT
 # Docker chooses an unused loopback port. Every run owns only its container.
 container=$(docker run --detach --rm \
   -e POSTGRES_USER=gruvax -e POSTGRES_PASSWORD=gruvax -e POSTGRES_DB=gruvax \
-  -p 127.0.0.1::5432 postgres:18)
+  -p 127.0.0.1::5432 postgres:19)
 cleanup() {
   local result=$?
   docker rm --force --volumes "$container" >/dev/null || true
@@ -28,7 +28,8 @@ cleanup() {
 trap cleanup EXIT
 ready=false
 for ((attempt = 0; attempt < 60; attempt++)); do
-  if docker exec "$container" pg_isready -U gruvax -d gruvax >/dev/null; then
+  # The temporary init server is socket-only; TCP readiness means the final server is up.
+  if docker exec "$container" pg_isready -h 127.0.0.1 -U gruvax -d gruvax >/dev/null; then
     ready=true
     break
   fi

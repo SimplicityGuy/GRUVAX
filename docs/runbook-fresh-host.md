@@ -55,7 +55,7 @@ runtime data:
 
 | Volume | Service | Notes |
 |--------|---------|-------|
-| `gruvax-dev-pg-data` | `gruvax-dev-pg` | Postgres data directory. Managed by the `postgres:18` image (runs as `postgres` uid 999). No chown required. |
+| `gruvax-dev-pg-data` | `gruvax-dev-pg` | Postgres data directory. Managed by the `postgres:19` image (runs as `postgres` uid 999). No chown required. |
 | `mosquitto-data` | `mosquitto` | MQTT retained message store. Managed by the `eclipse-mosquitto` image (runs as `mosquitto` uid 1883). No chown required. |
 | `mosquitto-log` | `mosquitto` | Mosquitto log directory. Same ownership as above. |
 | `mqtt-explorer-data` | `mqtt-explorer` | Debug-profile only. Not started in production. |
@@ -68,6 +68,20 @@ respective base-image users.
 **On a fresh host, `docker compose up` succeeds without any manual `chown` commands.**
 Named volumes are created by the Docker daemon and owned correctly by the service image
 that first writes to them.
+
+### Existing development database volumes
+
+The PostgreSQL 19 image does not upgrade an existing PostgreSQL 18 cluster. The parent mount stays
+`/var/lib/postgresql`, but the default data subdirectory changes from `18/docker` to `19/docker`;
+the official image refuses an older cluster until it is migrated. Stop development writers, take a
+verified logical backup of databases and roles using PostgreSQL 19 dump tools, and restore into a
+**separate PostgreSQL 19 volume** before cutover. Preserve the original 18 volume and matching image
+as a rollback point until new writes begin. After new writes, reverting needs a reconciliation plan.
+Do not delete the original volume or use `docker compose down -v` to bypass a startup refusal. See
+the [PostgreSQL upgrade guide](https://www.postgresql.org/docs/19/upgrading.html).
+
+This concerns the optional development service only. Production continues to use its configured
+external `DATABASE_URL`; this repository update does not migrate or alter that external database.
 
 ## Bring-Up Sequence
 

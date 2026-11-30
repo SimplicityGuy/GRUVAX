@@ -571,7 +571,7 @@ flowchart LR
 | Service | Purpose | Notes |
 |---------|---------|-------|
 | `api` | GRUVAX FastAPI app + built SPA | Same `image:`/`build:` block serves both prod (pull) and dev (build); healthcheck hits `/api/health` |
-| `gruvax-dev-pg` | Postgres 18 | Starts only with the `dev` profile enabled by `just up`; host access binds to loopback. Production configures an external `DATABASE_URL`. |
+| `gruvax-dev-pg` | Postgres 19 | Starts only with the `dev` profile enabled by `just up`; host access binds to loopback. Production configures an external `DATABASE_URL`. |
 | `mosquitto` | `eclipse-mosquitto:2.1.2-alpine` | No `ports:` mapping — internal-only in both dev and prod |
 | `fake-discogsography` | Synthetic discogsography API stand-in | Serves the synthetic seed only with the `dev` Compose profile. Production uses an explicitly configured external API. |
 | `init-sync` | One-shot idempotent bootstrap job | Runs `gruvax-sync --profile default` once, only if `profile_collection` is empty for the default profile; requires `GRUVAX_ADMIN_PIN` |
