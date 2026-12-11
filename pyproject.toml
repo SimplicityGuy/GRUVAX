@@ -12,27 +12,27 @@ dependencies = [
     "alembic>=1.20.1",
     "orjson>=3.13.0",
     "asgi-lifespan>=2.1.0",
-    "cryptography>=50.0.2",
-    "fastapi>=0.165.0",
+    "cryptography>=51.0.1",
+    "fastapi>=0.167.0",
     # Runtime dep — used by gruvax.discogsography.client (Plan 01-02) and gruvax.cli.sync_cli (Plan 01-04).
     # Was historically only in [dependency-groups] dev which broke the api container's `uv sync --no-dev`.
     "httpx>=0.28.1",
     "itsdangerous>=2.2",
     "limits>=5.8",
-    "passlib[argon2]>=1.9.5",
-    "psycopg[binary,pool]>=3.3.9",
+    "passlib[argon2]>=1.9.6",
+    "psycopg[binary,pool]>=3.3.10",
     "pydantic>=2.14.4",
-    "pydantic-settings>=2.16.3",
+    "pydantic-settings>=2.16.4",
     "python-multipart>=0.0.34",
     "pyyaml>=6.0.4",
-    "sqlalchemy[asyncio]>=2.1.9",
+    "sqlalchemy[asyncio]>=2.1.10",
     "sse-starlette>=3.7.1",
     "stamina>=26.2.0",
     # Pull up the transitive starlette past PYSEC-2026-161, which affects 1.0.0
     # (FastAPI accepts >=1.0,<2.0, so the floor is what keeps 1.0.0 out).
     "starlette>=1.10.0",
     "structlog>=26.1.0",
-    "uvicorn[standard]>=0.55.0",
+    "uvicorn[standard]>=0.56.0",
     "pyuca>=1.2",
 ]
 
@@ -49,11 +49,11 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "bandit>=1.9.4",
-    "hypothesis>=6.170.27",
+    "hypothesis>=6.170.43",
     "mypy>=2.4.1",
     "natsort>=8.4",
     "pip-audit>=2.10.1",
-    "playwright>=1.65.2",
+    "playwright>=1.66.0",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
@@ -61,9 +61,9 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-httpx>=0.36.2",
     "pytest-playwright>=0.10.0",
-    "ruff>=0.17.6",
+    "ruff>=0.17.7",
     "types-passlib>=1.7.7.20260211",
-    "types-pyyaml>=6.0.12.20261122",
+    "types-pyyaml>=6.0.12.20261206",
 ]
 
 # ── pytest ──────────────────────────────────────────────────────────────────
