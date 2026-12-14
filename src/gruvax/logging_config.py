@@ -30,7 +30,6 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
-import orjson
 import structlog
 
 from gruvax.discogsography.log_redactor import redact_dscg_tokens
@@ -38,15 +37,6 @@ from gruvax.discogsography.log_redactor import redact_dscg_tokens
 
 if TYPE_CHECKING:
     from collections import deque
-
-
-def _orjson_serializer(obj: Any, **_kw: Any) -> str:
-    """orjson-backed JSON serializer for structlog's JSONRenderer.
-
-    Returns a UTF-8 decoded string so structlog can write it to the stream handler.
-    orjson is 3-5x faster than stdlib json and handles datetime/UUID/numpy out of the box.
-    """
-    return orjson.dumps(obj).decode()
 
 
 class LogRingHandler(logging.Handler):
@@ -172,7 +162,7 @@ def configure_logging(log_level: str, ring: deque[dict[str, Any]]) -> None:
             processors=[
                 structlog.stdlib.ProcessorFormatter.remove_processors_meta,
                 structlog.processors.dict_tracebacks,
-                structlog.processors.JSONRenderer(serializer=_orjson_serializer),
+                structlog.processors.JSONRenderer(),
             ],
         )
     )
