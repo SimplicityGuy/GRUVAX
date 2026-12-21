@@ -12,7 +12,7 @@
 #   FastAPI StaticFiles serves the SPA at / (mounted after all /api routers).
 
 # ── Stage 1: frontend build ───────────────────────────────────────────────────
-FROM node:26.15.0-slim AS frontend-builder
+FROM node:26.15.1-slim AS frontend-builder
 
 WORKDIR /frontend-build
 
